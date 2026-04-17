@@ -18,9 +18,78 @@ import {
 import { useState, useEffect } from "react";
 
 /**
- * @license
- * SPDX-License-Identifier: Apache-2.0
+ * [ EDITABLE CONTENT AREA ]
+ * 이 부분의 텍스트를 수정하여 사이트의 내용을 변경할 수 있습니다.
  */
+const SITE_TEXT = {
+  brand: "INJEONG",
+  email: "injeong114@naver.com",
+  hero: {
+    title: "Motion & Film Director",
+    namePart1: "Yun",
+    namePart2: "In-jeong",
+    slogan: "찰나의 진심을 프레임에 담아,\n잊히지 않는 감각을 설계합니다."
+  },
+  profile: {
+    subtitle: "Work Context",
+    title: "Cinematic Realism\nVisionary.",
+    intro: "안녕하세요. 기획의 논리와 편집의 감각을 겸비한 올라운더 크리에이터, 윤인정입니다. 데이터와 전략으로 설계한 단단한 뼈대 위에, 보는 이의 감각을 깨우는 영상미를 더해 시청자들에게 가장 진실한 가치를 전달합니다.",
+    tags: ["Commercial", "Docu", "Motion", "Visual Narrative"]
+  },
+  journey: {
+    sectionNum: "[ 02. Professional Journey ]",
+    title: "Evolution & Experience.",
+    directorLabel: "THE DIRECTOR",
+    age: "Age: 24",
+    born: "Born: 2003.11.04",
+    focusLabel: "Focus & Inquiry",
+    focusList: ["Commercial Film", "Music Video", "Brand Identity", "Motion Art"],
+    careerTitle: "Career Experience",
+    careerHistory: [
+      { date: "2025.02 - PRESENT", title: "VIVAGRAPHY", role: "웨딩 영상 촬영 및 편집" },
+      { date: "2025.03 - 2026.02", title: "방송콘텐츠제작학과 졸업", role: "동아방송예술대학교 전공심화" },
+      { date: "2024.07 - 2024.12", title: "델로스 미디어", role: "KBS 무엇이든 물어보세요 PD" },
+      { date: "2022.03 - 2025.02", title: "동아방송예술대학교 방송보도제작과 졸업" },
+      { date: "2019.03 - 2022.02", title: "부영여자고등학교 졸업" }
+    ]
+  },
+  services: {
+    sectionNum: "[ 03. Service & Skills ]",
+    title: "Crafting the\nExperience."
+  },
+  projects: {
+    sectionNum: "[ 04. Showreel & Projects ]",
+    title: "See the Real\nMovement.",
+    viewAll: "View All Works",
+    showreelLabel: "Showreel 2026",
+    clickMore: "Click to View More"
+  },
+  stack: {
+    subtitle: "The Arsenal",
+    title: "Technical\nPrecision.",
+    description: "최신 시네마틱 카메라 장비부터 고성능 워크스테이션까지, 상상을 현실로 만드는 최고의 기술적 동반자들을 운용합니다."
+  },
+  philosophy: {
+    subtitle: "Brand Essence",
+    title: "INJEONG: Cinematic\nRealism.",
+    quote: "\"모든 영상의 힘은 '공감'에서 나옵니다. 화면 너머의 관객이 그 질감을 그대로 느낄 수 있는 영상을 만듭니다.\""
+  },
+  social: {
+    sectionNum: "[ 05. Social Hub ]",
+    title: "Connect &\nInteract.",
+    viralTitle: "Viral Highlights",
+    visitLink: "Visit Link"
+  },
+  contact: {
+    title: "Let's Make\nSomething\nUnforgettable.",
+    softwareHeader: "Software",
+    softwareList: "AE PR DR BLENDER",
+    equipmentHeader: "Equipment",
+    equipmentList: "SONY FX DJI RONIN",
+    copyright: "Copyright 2026. Yoon In-jung all rights reserved.",
+    archiveLink: "ARCHIVE"
+  }
+};
 
 const NAV_LINKS = [
   { name: "01. Profile", href: "#profile" },
@@ -229,7 +298,7 @@ export default function App() {
       >
         <div className="container mx-auto px-6 lg:px-12 flex justify-between items-center">
           <a href="#" className="font-display font-black text-xl tracking-[0.3em] uppercase text-white">
-            INJEONG
+            {SITE_TEXT.brand}
           </a>
           
           <div className="hidden md:flex gap-8">
@@ -290,19 +359,21 @@ export default function App() {
               <div 
                 className="text-[10px] font-bold uppercase tracking-[0.4em] text-accent mb-4 flex items-center gap-2 group"
               >
-                Motion & Film Director
+                {SITE_TEXT.hero.title}
               </div>
               <h1 
                 className="text-6xl md:text-8xl lg:text-9xl font-light leading-[0.85] tracking-[-0.03em] text-white mb-8 select-none"
               >
-                Yoon<br />In-jung
+                {SITE_TEXT.hero.namePart1}<br />{SITE_TEXT.hero.namePart2}
               </h1>
               
               <div className="space-y-8 max-w-2xl">
                 <blockquote 
                   className="font-serif italic text-xl md:text-2xl text-white border-l-2 border-accent pl-8 leading-relaxed py-2"
                 >
-                  "찰나의 진심을 프레임에 담아,<br />잊히지 않는 감각을 설계합니다."
+                  {SITE_TEXT.hero.slogan.split('\n').map((line, i) => (
+                    <span key={i}>{line}{i === 0 && <br />}</span>
+                  ))}
                 </blockquote>
               </div>
             </motion.div>
@@ -320,11 +391,12 @@ export default function App() {
                 viewport={{ once: true }}
               >
                 <span className="text-[11px] font-bold uppercase tracking-[0.4em] text-accent mb-8 block">
-                  Work Context
+                  {SITE_TEXT.profile.subtitle}
                 </span>
                 <h2 className="text-5xl md:text-7xl font-light leading-none tracking-tight mb-10 text-white">
-                  Cinematic Realism <br />
-                  Visionary.
+                  {SITE_TEXT.profile.title.split('\n').map((line, i) => (
+                    <span key={i}>{line}{i === 0 && <br />}</span>
+                  ))}
                 </h2>
               </motion.div>
               
@@ -336,11 +408,10 @@ export default function App() {
                 className="space-y-8"
               >
                 <p className="text-xl md:text-2xl leading-relaxed text-text-dim">
-                  안녕하세요, <strong className="text-white">INJEONG</strong>의 영상 디렉터 <strong>윤인정</strong>입니다. 
-                  단순히 움직이는 이미지를 만드는 것에 그치지 않고, 브랜드의 서사를 가장 몰입감 있는 영상 언어로 번역합니다. 
+                  {SITE_TEXT.profile.intro}
                 </p>
                 <div className="pt-8 flex flex-wrap gap-4">
-                  {["Commercial", "Docu", "Motion", "Visual Narrative"].map(tag => (
+                  {SITE_TEXT.profile.tags.map(tag => (
                     <span key={tag} className="px-5 py-2 glass-card text-[10px] font-bold tracking-widest text-text-dim hover:text-accent hover:border-accent/30 transition-all cursor-default uppercase">
                       {tag}
                     </span>
@@ -356,10 +427,12 @@ export default function App() {
           <div className="container mx-auto px-6 lg:px-12 relative z-10">
             <div className="max-w-xl mb-24">
               <span className="text-sm font-bold uppercase tracking-widest text-accent mb-6 block font-mono">
-                [ 02. Professional Journey ]
+                {SITE_TEXT.journey.sectionNum}
               </span>
               <h2 className="text-6xl md:text-8xl font-bold leading-none uppercase tracking-tighter text-white">
-                Evolution & <br />Experience.
+                {SITE_TEXT.journey.title.split('\n').map((line, i) => (
+                  <span key={i}>{line}{i === 0 && <br />}</span>
+                ))}
               </h2>
             </div>
 
@@ -374,31 +447,28 @@ export default function App() {
                 >
                   <img 
                     src="https://picsum.photos/seed/yooninjung_profile/800/1200?grayscale" 
-                    alt="Yoon In-jung"
+                    alt={SITE_TEXT.hero.namePart1 + ' ' + SITE_TEXT.hero.namePart2}
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-8 pt-20 bg-gradient-to-t from-black via-black/80 to-transparent">
-                    <h3 className="text-4xl font-bold text-white uppercase tracking-tighter leading-none mb-4 font-display">THE DIRECTOR</h3>
+                    <h3 className="text-4xl font-bold text-white uppercase tracking-tighter leading-none mb-4 font-display">{SITE_TEXT.journey.directorLabel}</h3>
                     <div className="flex gap-4 text-[10px] font-mono uppercase tracking-widest text-accent font-bold">
-                      <span>Age: 2X</span>
+                      <span>{SITE_TEXT.journey.age}</span>
                       <span className="w-px h-3 bg-white/20" />
-                      <span>Born: 19XX.XX.XX</span>
+                      <span>{SITE_TEXT.journey.born}</span>
                     </div>
                   </div>
                 </motion.div>
 
                 <div className="space-y-8 p-10 glass-card border-white/5 bg-white/2">
-                   <h3 className="text-[10px] uppercase tracking-[0.4em] text-accent font-bold">Focus & Inquiry</h3>
+                   <h3 className="text-[10px] uppercase tracking-[0.4em] text-accent font-bold">{SITE_TEXT.journey.focusLabel}</h3>
                    <div className="space-y-6">
                       <ul className="text-xs text-text-dim space-y-3 uppercase tracking-widest">
-                        <li>Commercial Film</li>
-                        <li>Music Video</li>
-                        <li>Brand Identity</li>
-                        <li>Motion Art</li>
+                        {SITE_TEXT.journey.focusList.map(item => <li key={item}>{item}</li>)}
                       </ul>
                       <div className="pt-6 border-t border-white/10">
-                        <a href="mailto:injeong114@naver.com" className="text-lg text-white hover:text-accent transition-all block truncate">injeong114@naver.com</a>
+                        <a href={`mailto:${SITE_TEXT.email}`} className="text-lg text-white hover:text-accent transition-all block truncate">{SITE_TEXT.email}</a>
                       </div>
                    </div>
                 </div>
@@ -409,18 +479,12 @@ export default function App() {
                 {/* Career Experience */}
                 <div className="space-y-12">
                   <div className="flex items-center gap-6 mb-12">
-                    <h3 className="text-xl font-bold uppercase tracking-[0.3em] text-white">Career Experience</h3>
+                    <h3 className="text-xl font-bold uppercase tracking-[0.3em] text-white">{SITE_TEXT.journey.careerTitle}</h3>
                     <div className="h-px flex-grow bg-white/10" />
                   </div>
                   
                   <div className="space-y-12 relative before:absolute before:left-0 before:top-2 before:bottom-2 before:w-px before:bg-accent/30 pl-10">
-                    {[
-                      { date: "2025.01 - PRESENT", title: "INJEONG Film Studio", role: "Creative Director" },
-                      { date: "2024.03 - 2024.12", title: "동아방송예술대학교 제XX대 총학생회", role: "홍보국장 / 영상 디렉터" },
-                      { date: "2023.06 - 2023.11", title: "Freeform Media Lab", role: "Motion Designer Intern" },
-                      { date: "2022.09 - 2023.02", title: "독립 단편 영화 [제목 미정]", role: "촬영 감독 (Cinematographer)" },
-                      { date: "2021.03 - 2022.06", title: "DIMA 미디어 센터 아카이브", role: "Production & Video Editor" }
-                    ].map((exp, i) => (
+                    {SITE_TEXT.journey.careerHistory.map((exp, i) => (
                       <motion.div 
                         key={i} 
                         initial={{ opacity: 0, y: 20 }}
@@ -448,10 +512,12 @@ export default function App() {
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8">
               <div className="max-w-xl">
                 <span className="text-sm font-bold uppercase tracking-widest text-white/30 mb-6 block font-mono">
-                  [ 03. Service & Skills ]
+                  {SITE_TEXT.services.sectionNum}
                 </span>
                 <h2 className="text-5xl md:text-7xl font-bold leading-none uppercase tracking-tighter">
-                  Crafting the <br />Experience.
+                  {SITE_TEXT.services.title.split('\n').map((line, i) => (
+                    <span key={i}>{line}{i === 0 && <br />}</span>
+                  ))}
                 </h2>
               </div>
             </div>
@@ -491,14 +557,16 @@ export default function App() {
             <header className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8">
               <div>
                 <span className="text-sm font-bold uppercase tracking-widest text-white/30 mb-6 block font-mono">
-                  [ 04. Showreel & Projects ]
+                  {SITE_TEXT.projects.sectionNum}
                 </span>
                 <h2 className="text-5xl md:text-7xl font-bold leading-none uppercase tracking-tighter">
-                  See the Real <br />Movement.
+                  {SITE_TEXT.projects.title.split('\n').map((line, i) => (
+                    <span key={i}>{line}{i === 0 && <br />}</span>
+                  ))}
                 </h2>
               </div>
               <a href="https://vimeo.com" className="group flex items-center gap-3 text-sm font-bold uppercase tracking-widest border-b border-white pb-2 transition-all hover:text-white/50 hover:border-white/50">
-                View All Works <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                {SITE_TEXT.projects.viewAll} <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </a>
             </header>
 
@@ -519,8 +587,8 @@ export default function App() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent p-12 flex flex-col justify-end">
                   <span className="text-[10px] letter-spacing-[0.5em] text-white/40 mb-auto uppercase tracking-[0.5em] font-medium flex justify-between">
-                    Showreel 2026
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-accent">Click to View More <ArrowUpRight className="w-3 h-3" /></span>
+                    {SITE_TEXT.projects.showreelLabel}
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-accent">{SITE_TEXT.projects.clickMore} <ArrowUpRight className="w-3 h-3" /></span>
                   </span>
                   <div className="flex justify-between items-end mt-12">
                     <div>
@@ -575,13 +643,15 @@ export default function App() {
             <div className="grid lg:grid-cols-3 gap-24">
               <div className="lg:col-span-1">
                 <span className="text-[11px] font-bold uppercase tracking-[0.4em] text-accent mb-6 block">
-                  The Arsenal
+                  {SITE_TEXT.stack.subtitle}
                 </span>
                 <h2 className="text-5xl font-light leading-none tracking-tight mb-8 text-white">
-                  Technical<br />Precision.
+                  {SITE_TEXT.stack.title.split('\n').map((line, i) => (
+                    <span key={i}>{line}{i === 0 && <br />}</span>
+                  ))}
                 </h2>
                 <p className="text-text-dim leading-relaxed text-lg">
-                  최신 시네마틱 카메라 장비부터 고성능 워크스테이션까지, 상상을 현실로 만드는 최고의 기술적 동반자들을 운용합니다.
+                  {SITE_TEXT.stack.description}
                 </p>
               </div>
 
@@ -618,19 +688,21 @@ export default function App() {
               viewport={{ once: true }}
             >
               <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-accent mb-12 block">
-                Brand Essence
+                {SITE_TEXT.philosophy.subtitle}
               </span>
               <h2 className="text-5xl md:text-8xl font-light tracking-tight leading-[0.9] text-white mb-16">
-                INJEONG: Cinematic <br />Realism.
+                {SITE_TEXT.philosophy.title.split('\n').map((line, i) => (
+                  <span key={i}>{line}{i === 0 && <br />}</span>
+                ))}
               </h2>
               <p className="text-2xl md:text-4xl font-serif italic text-text-dim max-w-4xl mx-auto text-balance leading-relaxed">
-                "모든 영상의 힘은 <span className="text-white font-medium">'공감'</span>에서 나옵니다. 화면 너머의 관객이 그 질감을 그대로 느낄 수 있는 영상을 만듭니다."
+                {SITE_TEXT.philosophy.quote}
               </p>
             </motion.div>
           </div>
           {/* Decorative Background Elements */}
           <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none select-none overflow-hidden">
-            <span className="absolute top-0 left-0 text-[30rem] font-light leading-none tracking-tighter -rotate-12 -translate-x-1/4 -translate-y-1/4 text-white">INJEONG</span>
+            <span className="absolute top-0 left-0 text-[30rem] font-light leading-none tracking-tighter -rotate-12 -translate-x-1/4 -translate-y-1/4 text-white uppercase">{SITE_TEXT.brand}</span>
           </div>
         </section>
 
@@ -639,10 +711,12 @@ export default function App() {
           <div className="container mx-auto px-6 lg:px-12">
             <div className="max-w-xl mb-24">
               <span className="text-sm font-bold uppercase tracking-widest text-white/30 mb-6 block font-mono">
-                [ 05. Social Hub ]
+                {SITE_TEXT.social.sectionNum}
               </span>
               <h2 className="text-5xl md:text-7xl font-bold leading-none uppercase tracking-tighter text-white">
-                Connect & <br />Interact.
+                {SITE_TEXT.social.title.split('\n').map((line, i) => (
+                  <span key={i}>{line}{i === 0 && <br />}</span>
+                ))}
               </h2>
             </div>
 
@@ -668,7 +742,7 @@ export default function App() {
                     {link.desc}
                   </p>
                   <div className="flex items-center gap-3 text-xs uppercase tracking-widest font-bold text-white/40 group-hover:text-white transition-colors">
-                    Visit Link <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    {SITE_TEXT.social.visitLink} <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </div>
                 </motion.a>
               ))}
@@ -677,7 +751,7 @@ export default function App() {
             {/* Viral Highlights Gallery */}
             <div className="mt-32">
               <div className="flex items-center gap-6 mb-12">
-                <h3 className="text-xl font-bold uppercase tracking-[0.3em] text-white">Viral Highlights</h3>
+                <h3 className="text-xl font-bold uppercase tracking-[0.3em] text-white">{SITE_TEXT.social.viralTitle}</h3>
                 <div className="h-px flex-grow bg-white/10" />
               </div>
               
@@ -729,27 +803,27 @@ export default function App() {
             <div className="grid lg:grid-cols-2 gap-24 items-end">
               <div>
                 <h2 className="text-5xl md:text-7xl font-light uppercase tracking-tighter mb-12 leading-tight text-white">
-                  Let's Make <br />
-                  Something <br />
-                  <span className="text-accent italic">Unforgettable.</span>
+                  {SITE_TEXT.contact.title.split('\n').map((line, i) => (
+                    <span key={i}>{line}{i === SITE_TEXT.contact.title.split('\n').length - 1 ? <span className="text-accent italic"> {line}</span> : <>{line}<br /></>}</span>
+                  ))}
                 </h2>
                 
                 <div className="grid grid-cols-2 gap-12">
                   <div className="space-y-4">
-                    <label className="text-[9px] uppercase tracking-[0.3em] text-accent block font-bold">Software</label>
-                    <div className="text-[11px] text-text-dim tracking-wider">AE PR DR BLENDER</div>
+                    <label className="text-[9px] uppercase tracking-[0.3em] text-accent block font-bold">{SITE_TEXT.contact.softwareHeader}</label>
+                    <div className="text-[11px] text-text-dim tracking-wider">{SITE_TEXT.contact.softwareList}</div>
                   </div>
                   <div className="space-y-4">
-                    <label className="text-[9px] uppercase tracking-[0.3em] text-accent block font-bold">Equipment</label>
-                    <div className="text-[11px] text-text-dim tracking-wider">SONY FX DJI RONIN</div>
+                    <label className="text-[9px] uppercase tracking-[0.3em] text-accent block font-bold">{SITE_TEXT.contact.equipmentHeader}</label>
+                    <div className="text-[11px] text-text-dim tracking-wider">{SITE_TEXT.contact.equipmentList}</div>
                   </div>
                 </div>
               </div>
 
               <div className="flex flex-col items-end space-y-12">
                 <div className="text-right">
-                  <a href="mailto:injeong114@naver.com" className="text-3xl md:text-5xl font-light text-white hover:text-accent transition-all block mb-4">
-                    injeong114@naver.com
+                  <a href={`mailto:${SITE_TEXT.email}`} className="text-3xl md:text-5xl font-light text-white hover:text-accent transition-all block mb-4">
+                    {SITE_TEXT.email}
                   </a>
                   <div className="flex justify-end gap-6 text-text-dim">
                     <Instagram className="w-5 h-5 hover:text-white transition-colors cursor-pointer" />
@@ -758,10 +832,10 @@ export default function App() {
                 </div>
 
                 <div className="pt-12 border-t border-glass-border w-full flex flex-col md:flex-row justify-between items-center gap-6">
-                  <p className="text-[10px] uppercase tracking-widest text-text-dim">Copyright 2026. Yoon In-jung all rights reserved.</p>
+                  <p className="text-[10px] uppercase tracking-widest text-text-dim">{SITE_TEXT.contact.copyright}</p>
                   <div className="flex gap-8 text-[10px] uppercase tracking-widest text-text-dim/50">
-                    <a href="#" className="hover:text-white transition-colors">INJEONG.CO</a>
-                    <a href="#" className="hover:text-white transition-colors">ARCHIVE</a>
+                    <a href="#" className="hover:text-white transition-colors">{SITE_TEXT.brand}.CO</a>
+                    <a href="#" className="hover:text-white transition-colors">{SITE_TEXT.contact.archiveLink}</a>
                   </div>
                 </div>
               </div>
